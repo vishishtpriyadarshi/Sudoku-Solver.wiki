@@ -1,11 +1,18 @@
 # IMAGE PROCESSING TECHNIQUES
 
 In an image each pixel is represented by a tuple of 3 representing the Blue-Green-Red (BGR) colour channels (it defaults to BGR, not RGB). Each channel is an integer between 0 and 255, so (0, 0, 0) is pure black and (255, 255, 255) is pure white.    
-If we choose to read the image as greyscale (via cv2.IMREAD_GRAYSCALE), the colour information is lost and each element simply becomes a single integer between 0 and 255, representing the brightness of the pixel.
+If we choose to read the image as greyscale (via cv2.IMREAD_GRAYSCALE), the colour information is lost and each element simply becomes a single integer between 0 and 255, representing the brightness of the pixel.      
+  
+Our end result will correspond to the following :
+
+ ![Sudoku](https://raw.githubusercontent.com/vishishtpriyadarshi/Sudoku-Solver/master/test_images/sudoku-original.jpg)  ______________ ![Output](https://raw.githubusercontent.com/vishishtpriyadarshi/Sudoku-Solver/master/docs/images/Output_image.png) |
+                                                        
+
 
 ## STEP 1 - 
 We need to identify the **OUTER GRID** of the sudoku. But we make an assumption that the grid is the **largest somplete feature** present in the image. Then we need to identify the four corners. But to improve the accuracy and consistency of detection, we first try to reduce noises in the image. This also helps in discarding unnecessary details.  
  
+
 ### **a) BINARY THRESHOLDING :**
 These algorithms reduce an image to pure black and white, based on the contrast. 
 There are two types of thresholding:   
