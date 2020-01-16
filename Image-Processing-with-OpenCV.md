@@ -5,7 +5,8 @@ If we choose to read the image as greyscale (via cv2.IMREAD_GRAYSCALE), the colo
   
 Our end result will correspond to the following :
 
- ![Sudoku](https://raw.githubusercontent.com/vishishtpriyadarshi/Sudoku-Solver/master/test_images/sudoku-original.jpg)  ______________ ![Output](https://raw.githubusercontent.com/vishishtpriyadarshi/Sudoku-Solver/master/docs/images/Output_image.png) |
+ ![Sudoku](https://raw.githubusercontent.com/vishishtpriyadarshi/Sudoku-Solver/master/docs/images/sudoku_image_test2.jpg)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ![Output](https://raw.githubusercontent.com/vishishtpriyadarshi/Sudoku-Solver/master/docs/images/Output_image2.png)
                                                         
 
 
@@ -59,4 +60,10 @@ A pixel element is ‘1’ if atleast one pixel under the kernel is ‘1’. So 
 	
 ## STEP 2 -
 **CONTOURS** need to be drawn on the outer edges of the grid detected.
-Contours can be explained simply as a curve joining all the continuous points (along the boundary), having same color or intensity. The contours are a useful tool for shape analysis and object detection and recognition.	
+Contours can be explained simply as a curve joining all the continuous points (along the boundary), having same color or intensity. The contours are a useful tool for shape analysis and object detection and recognition.	 
+Before drawing contours, thresholding is done to obtain better accuracy since it works well on *Binary Images*.   
+**(In OpenCV, finding contours is like finding white object from black background. So remember, object to be found should be white and background should be black.)**   
+
+There are three arguments in cv2.findContours() function, first one is **source image**, second is **contour retrieval mode**, third is **contour approximation method**. And it outputs a modified image, the contours and hierarchy. contours is a Python list of all the contours in the image. Each individual contour is a Numpy array of (x,y) coordinates of boundary points of the object.   
+
+To draw the contours, **cv2.drawContours** function is used. It can also be used to draw any shape provided we have its boundary points. Its first argument is source image, second argument is the contours which should be passed as a Python list, third argument is index of contours (useful when drawing individual contour. To draw all contours, pass -1) and remaining arguments are color, thickness etc.
